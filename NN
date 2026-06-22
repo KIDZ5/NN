@@ -1,0 +1,644 @@
+<Window x:Class="AegisClear.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KIDz AEGIS TITAN" Height="780" Width="1180"
+        MinHeight="700" MinWidth="1080"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI Variable, Segoe UI"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        Loaded="Window_Loaded">
+
+    <Window.Resources>
+
+        <!-- ============== BRAND PALETTE ============== -->
+        <Color x:Key="BgDeep">#05070C</Color>
+        <Color x:Key="BgPanel">#0B1220</Color>
+        <Color x:Key="BgCard">#111A2E</Color>
+        <Color x:Key="Stroke">#1E2A44</Color>
+        <Color x:Key="StrokeSoft">#16203A</Color>
+        <Color x:Key="TextHi">#F5F8FF</Color>
+        <Color x:Key="TextMid">#9BA8C4</Color>
+        <Color x:Key="TextLow">#5A6680</Color>
+        <Color x:Key="Cyan">#00E5FF</Color>
+        <Color x:Key="CyanDeep">#0090B3</Color>
+        <Color x:Key="Violet">#7C5CFF</Color>
+        <Color x:Key="Red">#FF5577</Color>
+        <Color x:Key="Amber">#FFB547</Color>
+        <Color x:Key="Green">#3DDC97</Color>
+
+        <SolidColorBrush x:Key="BrushBgDeep" Color="#05070C"/>
+        <SolidColorBrush x:Key="BrushBgPanel" Color="#0B1220"/>
+        <SolidColorBrush x:Key="BrushBgCard" Color="#111A2E"/>
+        <SolidColorBrush x:Key="BrushStroke" Color="#1E2A44"/>
+        <SolidColorBrush x:Key="BrushStrokeSoft" Color="#16203A"/>
+        <SolidColorBrush x:Key="BrushTextHi" Color="#F5F8FF"/>
+        <SolidColorBrush x:Key="BrushTextMid" Color="#9BA8C4"/>
+        <SolidColorBrush x:Key="BrushTextLow" Color="#5A6680"/>
+        <SolidColorBrush x:Key="BrushCyan" Color="#00E5FF"/>
+        <SolidColorBrush x:Key="BrushViolet" Color="#7C5CFF"/>
+        <SolidColorBrush x:Key="BrushRed" Color="#FF5577"/>
+        <SolidColorBrush x:Key="BrushAmber" Color="#FFB547"/>
+        <SolidColorBrush x:Key="BrushGreen" Color="#3DDC97"/>
+
+        <LinearGradientBrush x:Key="BrushAccent" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#00E5FF" Offset="0"/>
+            <GradientStop Color="#7C5CFF" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BrushDanger" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF5577" Offset="0"/>
+            <GradientStop Color="#B83358" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BrushHeroGlow" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#1A2546" Offset="0"/>
+            <GradientStop Color="#0B1220" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- ============== TITLEBAR BUTTON ============== -->
+        <Style x:Key="WinChromeBtn" TargetType="Button">
+            <Setter Property="Width" Value="44"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource BrushTextMid}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1A2542"/>
+                                <Setter Property="Foreground" Value="{StaticResource BrushTextHi}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="WinChromeBtnDanger" TargetType="Button" BasedOn="{StaticResource WinChromeBtn}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- ============== NAV BUTTON ============== -->
+        <Style x:Key="NavButton" TargetType="RadioButton">
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Height="48">
+                            <Border x:Name="indicator" Width="3" HorizontalAlignment="Left"
+                                    Background="{StaticResource BrushAccent}" CornerRadius="2"
+                                    Opacity="0"/>
+                            <Border x:Name="bd" Background="Transparent" CornerRadius="10" Margin="6,0,0,0">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                                    <TextBlock x:Name="icon" Text="{TemplateBinding Tag}" FontSize="16"
+                                               Foreground="{StaticResource BrushTextMid}" Margin="0,0,14,0"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="txt" Text="{TemplateBinding Content}"
+                                               Foreground="{StaticResource BrushTextMid}"
+                                               FontSize="13" FontWeight="SemiBold"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#121C36"/>
+                                <Setter TargetName="txt" Property="Foreground" Value="{StaticResource BrushTextHi}"/>
+                                <Setter TargetName="icon" Property="Foreground" Value="{StaticResource BrushCyan}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#16223F"/>
+                                <Setter TargetName="txt" Property="Foreground" Value="{StaticResource BrushTextHi}"/>
+                                <Setter TargetName="icon" Property="Foreground" Value="{StaticResource BrushCyan}"/>
+                                <Setter TargetName="indicator" Property="Opacity" Value="1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============== CARD ============== -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BrushBgCard}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BrushStroke}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="22"/>
+        </Style>
+
+        <!-- ============== BUTTONS ============== -->
+        <Style x:Key="BtnPrimary" TargetType="Button">
+            <Setter Property="Foreground" Value="#05070C"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="62"/>
+            <Setter Property="Background" Value="{StaticResource BrushAccent}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="12">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#00E5FF" BlurRadius="22" ShadowDepth="0" Opacity="0.35"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.92"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BtnGhost" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource BrushTextHi}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="Background" Value="#121C36"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BrushStroke}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#172445"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource BrushCyan}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#0E1730"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BtnDanger" TargetType="Button" BasedOn="{StaticResource BtnGhost}">
+            <Setter Property="Background" Value="#2A0F1A"/>
+            <Setter Property="BorderBrush" Value="#5B1E32"/>
+            <Setter Property="Foreground" Value="{StaticResource BrushRed}"/>
+        </Style>
+
+        <!-- ============== STATUS CHIP ============== -->
+        <Style x:Key="ChipText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,4"/>
+        </Style>
+
+        <!-- ============== SCROLLBAR ============== -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="8"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Border Background="{StaticResource BrushBgDeep}" CornerRadius="18"
+            BorderBrush="{StaticResource BrushStroke}" BorderThickness="1" Margin="12">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="40" ShadowDepth="0" Opacity="0.55"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="32"/>
+            </Grid.RowDefinitions>
+
+            <!-- ============== CUSTOM TITLEBAR ============== -->
+            <Border Grid.Row="0" Background="Transparent" MouseLeftButtonDown="DragWindow">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0">
+                        <Ellipse Width="8" Height="8" Fill="{StaticResource BrushCyan}" Margin="0,0,10,0">
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#00E5FF" BlurRadius="12" ShadowDepth="0"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                        <TextBlock Text="KIDz AEGIS · TITAN" Foreground="{StaticResource BrushTextMid}"
+                                   FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Button Style="{StaticResource WinChromeBtn}" Content="—" Click="MinimizeApp_Click" ToolTip="Minimize"/>
+                        <Button Style="{StaticResource WinChromeBtn}" Content="▢" Click="MaximizeApp_Click" ToolTip="Maximize"/>
+                        <Button Style="{StaticResource WinChromeBtnDanger}" Content="✕" Click="CloseApp_Click" ToolTip="Close"
+                                Background="Transparent">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="6"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ============== MAIN BODY ============== -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="260"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ============== SIDEBAR ============== -->
+                <Border Grid.Column="0" Background="{StaticResource BrushBgPanel}"
+                        BorderBrush="{StaticResource BrushStrokeSoft}" BorderThickness="0,0,1,0"
+                        CornerRadius="0,0,0,18">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Logo -->
+                        <StackPanel Grid.Row="0" Margin="22,24,22,28">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="42" Height="42" CornerRadius="11" Background="{StaticResource BrushAccent}" Margin="0,0,12,0">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#00E5FF" BlurRadius="18" ShadowDepth="0" Opacity="0.6"/>
+                                    </Border.Effect>
+                                    <TextBlock Text="K" Foreground="#05070C" FontWeight="Black" FontSize="22"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="KIDz AEGIS" Foreground="{StaticResource BrushTextHi}" FontSize="16" FontWeight="Black"/>
+                                    <TextBlock x:Name="TxtSubtitle" Text="TITAN EDITION" Foreground="{StaticResource BrushCyan}" FontSize="10" FontWeight="Bold"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Nav -->
+                        <StackPanel Grid.Row="1" Margin="14,0">
+                            <TextBlock x:Name="TxtNavSection" Text="WORKSPACE" Foreground="{StaticResource BrushTextLow}"
+                                       FontSize="10" FontWeight="Bold" Margin="22,4,0,8"/>
+                            <RadioButton x:Name="NavDashboard" Content="Security Dashboard" Tag="🛡" Style="{StaticResource NavButton}" IsChecked="True" Click="Nav_Click"/>
+                            <RadioButton x:Name="NavStatus" Content="System Status" Tag="📊" Style="{StaticResource NavButton}" Click="Nav_Click"/>
+                            <RadioButton x:Name="NavTools" Content="Tools &amp; Recovery" Tag="🧰" Style="{StaticResource NavButton}" Click="Nav_Click"/>
+                            <RadioButton x:Name="NavActivity" Content="Activity Log" Tag="📜" Style="{StaticResource NavButton}" Click="Nav_Click"/>
+
+                            <TextBlock x:Name="TxtNavSection2" Text="ABOUT" Foreground="{StaticResource BrushTextLow}"
+                                       FontSize="10" FontWeight="Bold" Margin="22,18,0,8"/>
+                            <RadioButton x:Name="NavLegal" Content="Legal &amp; Compliance" Tag="⚖" Style="{StaticResource NavButton}" Click="Nav_Click"/>
+                            <RadioButton x:Name="NavSettings" Content="Settings" Tag="⚙" Style="{StaticResource NavButton}" Click="Nav_Click"/>
+                        </StackPanel>
+
+                        <!-- Footer -->
+                        <StackPanel Grid.Row="2" Margin="22,16,22,22">
+                            <Button x:Name="BtnLang" Style="{StaticResource BtnGhost}" Height="42"
+                                    Content="🌐  EN  /  TH" Click="BtnLang_Click"/>
+                            <TextBlock Text="v2.1.0 · Enterprise Build" Foreground="{StaticResource BrushTextLow}"
+                                       FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- ============== CONTENT ============== -->
+                <Grid Grid.Column="1" Margin="36,18,36,18">
+
+                    <!-- ========== VIEW: DASHBOARD ========== -->
+                    <ScrollViewer x:Name="ViewDashboard" Visibility="Visible" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <!-- Page header -->
+                            <Grid Margin="0,0,0,22">
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtDashHead" Text="Protection Overview" Foreground="{StaticResource BrushTextHi}"
+                                               FontSize="30" FontWeight="Black"/>
+                                    <TextBlock x:Name="TxtDashSub" Text="Real-time status of ACL freezing engine and SPP services."
+                                               Foreground="{StaticResource BrushTextMid}" FontSize="13" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <Border Background="#0F1A33" CornerRadius="20" Padding="10,6" Margin="0,0,8,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse x:Name="DotAdmin" Width="8" Height="8" Fill="{StaticResource BrushGreen}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="TxtAdminChip" Text="Administrator" Foreground="{StaticResource BrushTextHi}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- HERO STATUS -->
+                            <Border Style="{StaticResource Card}" Background="{StaticResource BrushHeroGlow}"
+                                    Margin="0,0,0,22" Padding="28">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Shield icon -->
+                                    <Grid Grid.Column="0" Width="92" Height="92" Margin="0,0,24,0">
+                                        <Ellipse x:Name="ShieldRing" Stroke="{StaticResource BrushAccent}" StrokeThickness="2" Opacity="0.4"/>
+                                        <Ellipse Width="74" Height="74" Fill="#0E1A38"/>
+                                        <TextBlock x:Name="ShieldIcon" Text="🛡" FontSize="38" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource BrushCyan}"/>
+                                    </Grid>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtStatusMain" Text="AWAITING COMMAND" Foreground="{StaticResource BrushTextHi}" FontSize="26" FontWeight="Black"/>
+                                        <TextBlock x:Name="TxtStatusDesc" Text="System is vulnerable. Watermarks may appear." Foreground="{StaticResource BrushRed}" FontSize="13" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                            <Border Background="#172238" CornerRadius="6" Padding="8,3" Margin="0,0,6,0">
+                                                <TextBlock x:Name="TxtScore" Text="Score: 0 / 100" Foreground="{StaticResource BrushTextMid}" FontSize="11" FontWeight="Bold"/>
+                                            </Border>
+                                            <Border Background="#172238" CornerRadius="6" Padding="8,3">
+                                                <TextBlock x:Name="TxtLastCheck" Text="Last check: —" Foreground="{StaticResource BrushTextMid}" FontSize="11" FontWeight="Bold"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                        <Button x:Name="BtnRefresh" Style="{StaticResource BtnGhost}" Height="40" Width="140" Content="↻  Refresh" Click="BtnRefresh_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- KPI ROW -->
+                            <Grid Margin="0,0,0,22">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtKpi1Label" Text="ACL FREEZE" Foreground="{StaticResource BrushTextLow}" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="TxtKpi1Val" Text="UNLOCKED" Foreground="{StaticResource BrushRed}" FontSize="22" FontWeight="Black" Margin="0,6,0,2"/>
+                                        <TextBlock x:Name="TxtKpi1Sub" Text="Registry permissions writable" Foreground="{StaticResource BrushTextMid}" FontSize="11"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtKpi2Label" Text="SPP SERVICE" Foreground="{StaticResource BrushTextLow}" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="TxtKpi2Val" Text="ACTIVE" Foreground="{StaticResource BrushRed}" FontSize="22" FontWeight="Black" Margin="0,6,0,2"/>
+                                        <TextBlock x:Name="TxtKpi2Sub" Text="sppsvc allowed to start" Foreground="{StaticResource BrushTextMid}" FontSize="11"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="4" Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtKpi3Label" Text="NOTIFICATIONS" Foreground="{StaticResource BrushTextLow}" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="TxtKpi3Val" Text="ENABLED" Foreground="{StaticResource BrushAmber}" FontSize="22" FontWeight="Black" Margin="0,6,0,2"/>
+                                        <TextBlock x:Name="TxtKpi3Sub" Text="Security toasts not muted" Foreground="{StaticResource BrushTextMid}" FontSize="11"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- ACTIONS -->
+                            <TextBlock x:Name="TxtPanelHead" Text="SYSTEM OPERATIONS" Foreground="{StaticResource BrushTextLow}"
+                                       FontSize="11" FontWeight="Bold" Margin="2,0,0,12"/>
+
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="14"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button x:Name="BtnApply" Grid.Row="0" Grid.Column="0" Style="{StaticResource BtnPrimary}" Content="🛡  ENGAGE OMEGA LOCK" Click="BtnApply_Click"/>
+                                <Button x:Name="BtnRestore" Grid.Row="0" Grid.Column="2" Style="{StaticResource BtnDanger}" Height="62" Content="🔄  RESTORE FACTORY DEFAULTS" Click="BtnRestore_Click"/>
+
+                                <Button x:Name="BtnRestartExplorer" Grid.Row="2" Grid.Column="0" Style="{StaticResource BtnGhost}" Content="✨  REFRESH EXPLORER UI" Click="BtnRestartExplorer_Click"/>
+                                <Button x:Name="BtnReboot" Grid.Row="2" Grid.Column="2" Style="{StaticResource BtnGhost}" Content="⚡  REBOOT SYSTEM" Click="BtnReboot_Click"/>
+                            </Grid>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ========== VIEW: SYSTEM STATUS ========== -->
+                    <ScrollViewer x:Name="ViewStatus" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtStatHead" Text="System Status" Foreground="{StaticResource BrushTextHi}" FontSize="30" FontWeight="Black"/>
+                            <TextBlock x:Name="TxtStatSub" Text="Detailed registry, service, and watermark state." Foreground="{StaticResource BrushTextMid}" FontSize="13" Margin="0,4,0,22"/>
+
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                                <StackPanel x:Name="StatusList"/>
+                            </Border>
+
+                            <Button x:Name="BtnRecheck" Style="{StaticResource BtnGhost}" Height="48" Content="↻  RE-SCAN SYSTEM" Click="BtnRefresh_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ========== VIEW: TOOLS & RECOVERY ========== -->
+                    <ScrollViewer x:Name="ViewTools" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtToolsHead" Text="Tools &amp; Recovery" Foreground="{StaticResource BrushTextHi}" FontSize="30" FontWeight="Black"/>
+                            <TextBlock x:Name="TxtToolsSub" Text="Repair, reset, and maintenance utilities." Foreground="{StaticResource BrushTextMid}" FontSize="13" Margin="0,4,0,22"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="14"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="14"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtTool1H" Text="Refresh Explorer UI" Foreground="{StaticResource BrushTextHi}" FontSize="15" FontWeight="Bold"/>
+                                        <TextBlock x:Name="TxtTool1D" Text="Restart explorer.exe to redraw the desktop and clear stale watermark layers." Foreground="{StaticResource BrushTextMid}" FontSize="12" Margin="0,6,0,14" TextWrapping="Wrap"/>
+                                        <Button x:Name="BtnTool1" Style="{StaticResource BtnGhost}" Height="42" Content="✨ Refresh" Click="BtnRestartExplorer_Click"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtTool2H" Text="Reboot System" Foreground="{StaticResource BrushTextHi}" FontSize="15" FontWeight="Bold"/>
+                                        <TextBlock x:Name="TxtTool2D" Text="Restart Windows to fully apply the Omega Lock configuration." Foreground="{StaticResource BrushTextMid}" FontSize="12" Margin="0,6,0,14" TextWrapping="Wrap"/>
+                                        <Button x:Name="BtnTool2" Style="{StaticResource BtnGhost}" Height="42" Content="⚡ Reboot Now" Click="BtnReboot_Click"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtTool3H" Text="Factory Reset" Foreground="{StaticResource BrushTextHi}" FontSize="15" FontWeight="Bold"/>
+                                        <TextBlock x:Name="TxtTool3D" Text="Revert every change made by AEGIS: unfreeze ACL, re-enable sppsvc, restore notifications." Foreground="{StaticResource BrushTextMid}" FontSize="12" Margin="0,6,0,14" TextWrapping="Wrap"/>
+                                        <Button x:Name="BtnTool3" Style="{StaticResource BtnDanger}" Height="42" Content="🔄 Restore Defaults" Click="BtnRestore_Click"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtTool4H" Text="Cancel Pending Reboot" Foreground="{StaticResource BrushTextHi}" FontSize="15" FontWeight="Bold"/>
+                                        <TextBlock x:Name="TxtTool4D" Text="Abort any system shutdown scheduled by this app." Foreground="{StaticResource BrushTextMid}" FontSize="12" Margin="0,6,0,14" TextWrapping="Wrap"/>
+                                        <Button x:Name="BtnTool4" Style="{StaticResource BtnGhost}" Height="42" Content="✖ Cancel Shutdown" Click="BtnAbortShutdown_Click"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtBackupH" Text="Backup &amp; Restore Configuration" Foreground="{StaticResource BrushTextHi}" FontSize="15" FontWeight="Bold"/>
+                                        <TextBlock x:Name="TxtBackupD" Text="Export current registry state to a .reg file, or import a previous snapshot." Foreground="{StaticResource BrushTextMid}" FontSize="12" Margin="0,6,0,14" TextWrapping="Wrap"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="BtnExport" Style="{StaticResource BtnGhost}" Height="42" Width="180" Content="⬇ Export Snapshot" Click="BtnExport_Click" Margin="0,0,10,0"/>
+                                            <Button x:Name="BtnOpenLog" Style="{StaticResource BtnGhost}" Height="42" Width="180" Content="📂 Open Log Folder" Click="BtnOpenLog_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ========== VIEW: ACTIVITY LOG ========== -->
+                    <ScrollViewer x:Name="ViewActivity" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtLogHead" Text="Activity Log" Foreground="{StaticResource BrushTextHi}" FontSize="30" FontWeight="Black"/>
+                            <TextBlock x:Name="TxtLogSub" Text="Every operation, success and failure, recorded here." Foreground="{StaticResource BrushTextMid}" FontSize="13" Margin="0,4,0,22"/>
+
+                            <Border Style="{StaticResource Card}" Padding="0">
+                                <ScrollViewer MaxHeight="460" VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl x:Name="LogList" Padding="18">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Margin="0,0,0,8" Padding="12" Background="#0E1730" CornerRadius="8" BorderBrush="{StaticResource BrushStrokeSoft}" BorderThickness="1">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding Icon}" FontSize="16" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                                        <StackPanel Grid.Column="1">
+                                                            <TextBlock Text="{Binding Title}" Foreground="#F5F8FF" FontSize="13" FontWeight="SemiBold"/>
+                                                            <TextBlock Text="{Binding Detail}" Foreground="#9BA8C4" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="2" Text="{Binding Time}" Foreground="#5A6680" FontSize="11" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <Button x:Name="BtnClearLog" Style="{StaticResource BtnGhost}" Height="42" Width="160" Content="🗑 Clear Log" Click="BtnClearLog_Click" Margin="0,0,10,0"/>
+                                <Button x:Name="BtnExportLog" Style="{StaticResource BtnGhost}" Height="42" Width="180" Content="⬇ Export to file" Click="BtnExportLog_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ========== VIEW: LEGAL ========== -->
+                    <ScrollViewer x:Name="ViewLegal" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtLegalHeader" Text="Legal &amp; Compliance" Foreground="{StaticResource BrushTextHi}" FontSize="30" FontWeight="Black"/>
+                            <TextBlock x:Name="TxtLegalSub" Text="Privacy Policy · Terms of Service · DMCA · EULA" Foreground="{StaticResource BrushTextMid}" FontSize="13" Margin="0,4,0,22"/>
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtPrivacyTitle" Text="1. Privacy Policy" Foreground="{StaticResource BrushCyan}" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TxtPrivacyBody" Foreground="{StaticResource BrushTextMid}" FontSize="13" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,22"/>
+
+                                    <TextBlock x:Name="TxtTOSTitle" Text="2. Terms of Service" Foreground="{StaticResource BrushCyan}" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TxtTOSBody" Foreground="{StaticResource BrushTextMid}" FontSize="13" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,22"/>
+
+                                    <TextBlock x:Name="TxtDMCATitle" Text="3. DMCA &amp; Copyright Notice" Foreground="{StaticResource BrushCyan}" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TxtDMCABody" Foreground="{StaticResource BrushTextMid}" FontSize="13" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,22"/>
+
+                                    <TextBlock x:Name="TxtEULATitle" Text="4. End User License Agreement" Foreground="{StaticResource BrushCyan}" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TxtEULABody" Foreground="{StaticResource BrushTextMid}" FontSize="13" TextWrapping="Wrap" LineHeight="22"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ========== VIEW: SETTINGS ========== -->
+                    <ScrollViewer x:Name="ViewSettings" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtSetHead" Text="Settings" Foreground="{StaticResource BrushTextHi}" FontSize="30" FontWeight="Black"/>
+                            <TextBlock x:Name="TxtSetSub" Text="Preferences and information about this build." Foreground="{StaticResource BrushTextMid}" FontSize="13" Margin="0,4,0,22"/>
+
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtSetLangH" Text="Language" Foreground="{StaticResource BrushTextHi}" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                                    <Button x:Name="BtnLang2" Style="{StaticResource BtnGhost}" Height="42" Width="220" HorizontalAlignment="Left" Content="🌐  Toggle EN / TH" Click="BtnLang_Click"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtSetConfirmH" Text="Confirmations" Foreground="{StaticResource BrushTextHi}" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                                    <CheckBox x:Name="ChkConfirm" Content="Ask before destructive operations" IsChecked="True" Foreground="{StaticResource BrushTextMid}"/>
+                                    <CheckBox x:Name="ChkAutoExplorer" Content="Auto-refresh Explorer after each action" IsChecked="True" Foreground="{StaticResource BrushTextMid}" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtSetAboutH" Text="About" Foreground="{StaticResource BrushTextHi}" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                                    <TextBlock x:Name="TxtSetAbout" Foreground="{StaticResource BrushTextMid}" FontSize="12" TextWrapping="Wrap" LineHeight="20"
+                                               Text="KIDz AEGIS · TITAN EDITION v2.1.0 — independent system utility. Not affiliated with Microsoft Corporation."/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                </Grid>
+            </Grid>
+
+            <!-- ============== STATUSBAR ============== -->
+            <Border Grid.Row="2" Background="{StaticResource BrushBgPanel}" BorderBrush="{StaticResource BrushStrokeSoft}" BorderThickness="0,1,0,0" CornerRadius="0,0,18,18">
+                <Grid Margin="20,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{StaticResource BrushAmber}" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="TxtBar" Text="Ready" Foreground="{StaticResource BrushTextMid}" FontSize="11" FontWeight="SemiBold"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtBarRight" Text="" Foreground="{StaticResource BrushTextLow}" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
